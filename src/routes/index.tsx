@@ -1,17 +1,23 @@
 ﻿import { createFileRoute } from "@tanstack/react-router";
-import { useState, useRef, useEffect, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useState, useRef, useEffect, type KeyboardEvent as ReactKeyboardEvent, type TouchEvent as ReactTouchEvent } from "react";
 import { createPortal } from "react-dom";
 import {
-  ClipboardList,
   Target,
   Smartphone,
-  Layers,
   Check,
   ShieldCheck,
   Gift,
   Award,
   X,
   ShoppingCart,
+  Users,
+  Lightbulb,
+  Clock,
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  Quote,
+  BadgeCheck,
 } from "lucide-react";
 import { offer } from "@/config/offer";
 import {
@@ -79,7 +85,7 @@ function Index() {
 function TopBar() {
   return (
     <div className="bg-forest px-4 py-1.5 text-center text-[10px] font-bold uppercase tracking-[0.14em] text-gold sm:text-[11px]">
-      Material digital | Acesso imediato
+      ELEVE O NÍVEL DAS SUAS AULAS DE CAPOEIRA
     </div>
   );
 }
@@ -157,10 +163,13 @@ function Hero() {
             de CAPOEIRA Prontas para
           </span>
           <span className="mt-0.5 block text-[clamp(1.25rem,2.7vw,1.7rem)] font-bold leading-[1.15] tracking-[-0.005em] text-gold">
-            Aplicar para os Alunos
+            Aplicar em Aula
           </span>
         </h1>
-        <div className="relative mx-auto mt-4 aspect-[9/16] w-[calc(clamp(340px,44vh,390px)*9/16)] max-w-full overflow-hidden rounded-xl bg-ink shadow-lg sm:mt-5 sm:w-[calc(clamp(340px,46vh,420px)*9/16)] sm:rounded-2xl">
+        <p className="font-hero mt-3 max-w-[28rem] text-balance text-[13px] leading-[1.45] text-muted-foreground sm:text-[15px]">
+          “Transforme suas aulas de capoeira em momentos mais divertidos, mantenha seus alunos envolvidos e ensine os fundamentos da capoeira de forma lúdica e prática.”
+        </p>
+        <div className="relative mx-auto mt-3 aspect-[9/16] w-[calc(clamp(340px,44vh,390px)*9/16)] max-w-full overflow-hidden rounded-xl bg-ink shadow-lg sm:mt-4 sm:w-[calc(clamp(340px,46vh,420px)*9/16)] sm:rounded-2xl">
           <video
             ref={videoRef}
             src="/vsl.mp4"
@@ -214,12 +223,11 @@ function Hero() {
             </button>
           )}
         </div>
-        <p className="font-hero mt-3 max-w-[26rem] text-balance text-[14px] leading-[1.5] text-muted-foreground sm:mt-4 sm:text-[15px]">
-          Mais de 300 atividades com objetivos, materiais necessários e passo a passo, organizadas
-          para você ter sempre uma nova ideia pronta para a próxima aula.
-        </p>
         <div className="mt-4 w-full max-w-md">
-          <CtaButton className="font-hero">QUERO AS +300 DINÂMICAS AGORA</CtaButton>
+          <CtaButton className="font-hero">QUERO MINHAS DINÂMICAS AGORA</CtaButton>
+          <p className="mt-2 text-center text-[11px] font-medium leading-snug text-muted-foreground sm:text-xs">
+            Acesso imediato • Pagamento único • Garantia de 7 dias
+          </p>
         </div>
       </div>
     </section>
@@ -272,24 +280,24 @@ function Demo() {
 
 const reasons = [
   {
-    icon: Layers,
-    title: "Mais de 300 dinâmicas",
-    text: "Diversas atividades prontas para ampliar as possibilidades das suas aulas de capoeira.",
+    icon: Users,
+    title: "Alunos Mais Participativos",
+    text: "Estimule o interesse, a interação e a participação dos alunos durante as aulas.",
   },
   {
-    icon: ClipboardList,
-    title: "Tudo organizado",
-    text: "Dinâmicas organizadas para facilitar a consulta e encontrar atividades com mais praticidade.",
+    icon: Lightbulb,
+    title: "Aulas Sempre Diferentes",
+    text: "Saia da rotina de atividades repetitivas e surpreenda seus alunos a cada aula.",
   },
   {
-    icon: Target,
-    title: "Fácil aplicação",
-    text: "Orientações para ajudar na compreensão e aplicação das propostas durante as aulas.",
+    icon: Clock,
+    title: "Menos Tempo Planejando",
+    text: "Tenha mais de 300 atividades prontas para aplicar, sem precisar criar tudo do zero.",
   },
   {
-    icon: Smartphone,
-    title: "Acesso digital",
-    text: "Consulte o material digitalmente e tenha a possibilidade de imprimir as atividades.",
+    icon: BookOpen,
+    title: "Aprendizado Divertido",
+    text: "Ensine os fundamentos da capoeira de forma lúdica, prática e envolvente.",
   },
 ];
 
@@ -320,7 +328,7 @@ function Reasons() {
           ))}
         </ul>
         <div className="mt-6 flex justify-center">
-          <CtaButton className="font-hero">QUERO AS DINÂMICAS AGORA</CtaButton>
+          <CtaButton className="font-hero">QUERO MINHAS DINÂMICAS AGORA</CtaButton>
         </div>
       </div>
     </section>
@@ -705,34 +713,132 @@ function Bonuses() {
 
 function Testimonials() {
   const imgs = offer.testimonialImages;
+  const [index, setIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+  const touchDeltaX = useRef(0);
+
   if (!imgs.length) return null;
   const count = imgs.length;
+  const goTo = (next: number) => setIndex((next + count) % count);
+  const prev = () => goTo(index - 1);
+  const next = () => goTo(index + 1);
+
+  const onTouchStart = (e: ReactTouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+    touchDeltaX.current = 0;
+  };
+  const onTouchMove = (e: ReactTouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current == null) return;
+    touchDeltaX.current = (e.touches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
+  };
+  const onTouchEnd = () => {
+    if (touchStartX.current == null) return;
+    const delta = touchDeltaX.current;
+    if (Math.abs(delta) > 40) {
+      if (delta < 0) next();
+      else prev();
+    }
+    touchStartX.current = null;
+    touchDeltaX.current = 0;
+  };
+
   return (
-    <section className="bg-card px-4 py-7 sm:py-9">
-      <div className="mx-auto w-full max-w-3xl" data-reveal>
+    <section className="relative overflow-hidden bg-card px-4 py-9 sm:py-11">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_at_top,oklch(0.64_0.18_148/0.08),transparent_70%)]"
+      />
+      <div className="relative mx-auto w-full max-w-3xl" data-reveal>
         <SectionTitle eyebrow="Depoimentos" compact>
           VEJA O QUE ALGUNS <span className="text-green-600 font-bold">MESTRES ESTÃO FALANDO</span>
         </SectionTitle>
-        <p className="mx-auto -mt-2 mb-3 max-w-xl text-center text-[13px] leading-relaxed text-muted-foreground sm:text-sm">
-          Veja prints reais de mestres que já utilizam nossas dinâmicas e transformaram suas aulas.
+        <p className="mx-auto -mt-1 mb-4 max-w-xl text-center text-[13px] leading-relaxed text-muted-foreground sm:text-sm">
+          Depoimentos reais de professores que já utilizam o material em suas aulas.
         </p>
-        <Carousel count={count} label="Depoimentos sobre as dinâmicas" speed={0.45}>
-          {imgs.map((img, i) => (
-            <div
-              key={i}
-              className="aspect-[9/20] w-[44vw] shrink-0 snap-center overflow-hidden rounded-xl border border-border/70 bg-background p-1 shadow-sm sm:w-[172px]"
+
+        <div className="mx-auto mb-4 flex w-fit items-center gap-1.5 rounded-full border border-cta/15 bg-forest/[0.03] px-3 py-1 text-[11px] font-semibold text-cta">
+          <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          Depoimentos reais
+        </div>
+
+        <div className="relative mx-auto max-w-[340px] sm:max-w-[380px]">
+          <Quote
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-2 -top-2 h-8 w-8 text-gold/35 sm:-left-6 sm:h-10 sm:w-10"
+          />
+          <Quote
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-2 -right-2 h-8 w-8 rotate-180 text-gold/35 sm:-right-6 sm:h-10 sm:w-10"
+          />
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Depoimento anterior"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border/70 bg-background text-ink shadow-sm transition hover:border-cta/40 hover:text-cta sm:h-10 sm:w-10"
             >
-              <img
-                src={img.src}
-                alt={img.alt}
-                loading="lazy"
-                decoding="async"
-                fetchPriority="low"
-                className="h-full w-full rounded-lg object-contain"
-              />
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            <div
+              className="min-w-0 flex-1 touch-pan-y"
+              onTouchStart={onTouchStart}
+              onTouchMove={onTouchMove}
+              onTouchEnd={onTouchEnd}
+            >
+              <div className="mx-auto rounded-[2rem] border-[5px] border-ink/[0.88] bg-ink/[0.88] p-1.5 shadow-xl shadow-ink/10 sm:rounded-[2.2rem] sm:border-[6px] sm:p-2">
+                <div className="relative overflow-hidden rounded-[1.55rem] bg-background sm:rounded-[1.7rem]">
+                  <div
+                    aria-hidden="true"
+                    className="absolute left-1/2 top-0 z-10 h-5 w-24 -translate-x-1/2 rounded-b-2xl bg-ink/[0.88] sm:h-6 sm:w-28"
+                  />
+                  <div className="aspect-[9/19] w-full bg-muted/30">
+                    <img
+                      src={imgs[index]?.src ?? ""}
+                      alt={imgs[index]?.alt ?? "Depoimento sobre as dinâmicas de capoeira"}
+                      loading="lazy"
+                      decoding="async"
+                      fetchPriority="low"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
-          ))}
-        </Carousel>
+
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Próximo depoimento"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border/70 bg-background text-ink shadow-sm transition hover:border-cta/40 hover:text-cta sm:h-10 sm:w-10"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="mt-4 flex items-center justify-center gap-1.5" aria-label="Indicadores de depoimentos">
+            {imgs.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`Ver depoimento ${i + 1}`}
+                aria-current={i === index ? "true" : undefined}
+                className={`h-2 rounded-full transition-all ${
+                  i === index ? "w-5 bg-cta" : "w-2 bg-cta/25 hover:bg-cta/45"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="mx-auto mt-6 w-full max-w-sm text-center">
+          <CtaButton className="font-hero">QUERO ACESSAR O MATERIAL AGORA</CtaButton>
+          <p className="mt-2 text-[11px] font-medium leading-snug text-muted-foreground sm:text-xs">
+            Acesso imediato • Material digital • Garantia de 7 dias
+          </p>
+        </div>
       </div>
     </section>
   );
