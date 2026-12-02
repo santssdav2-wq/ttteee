@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { fbqHistoryGuardScript } from "../lib/fbq-history-guard";
+import { metaPixelScript } from "../lib/meta-pixel";
 import { revealReadyScript } from "../lib/reveal-ready";
 import { utmifyScript } from "../lib/utmify";
 import { utmifyStaleLeadScript } from "../lib/utmify-stale-lead";
@@ -113,6 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     scripts: [
       { children: revealReadyScript },
       { children: fbqHistoryGuardScript },
+      { children: metaPixelScript },
       { children: utmifyScript },
       { children: utmifyStaleLeadScript },
       {
