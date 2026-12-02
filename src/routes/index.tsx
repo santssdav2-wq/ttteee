@@ -16,8 +16,9 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
-  Quote,
   BadgeCheck,
+  Pause,
+  Play,
 } from "lucide-react";
 import { offer } from "@/config/offer";
 import {
@@ -167,61 +168,69 @@ function Hero() {
           </span>
         </h1>
         <p className="font-hero mt-3 max-w-[28rem] text-balance text-[13px] leading-[1.45] text-muted-foreground sm:text-[15px]">
-          “Transforme suas aulas de capoeira em momentos mais divertidos, mantenha seus alunos envolvidos e ensine os fundamentos da capoeira de forma lúdica e prática.”
+          Transforme suas aulas de capoeira em momentos mais divertidos, mantenha seus alunos envolvidos e ensine os fundamentos da capoeira de forma lúdica e prática.
         </p>
-        <div className="relative mx-auto mt-3 aspect-[9/16] w-[calc(clamp(340px,44vh,390px)*9/16)] max-w-full overflow-hidden rounded-xl bg-ink shadow-lg sm:mt-4 sm:w-[calc(clamp(340px,46vh,420px)*9/16)] sm:rounded-2xl">
-          <video
-            ref={videoRef}
-            src="/vsl.mp4"
-            poster="/vsl-poster.webp"
-            muted
-            playsInline
-            preload="none"
-            onPlay={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
-            className="h-full w-full object-cover"
-          />
-          {/* Camada invisível cobrindo toda a moldura: é o único controle do
-              vídeo. 1º toque inicia do começo com som; depois alterna pausa e
-              continuação de onde parou. */}
-          <div
-            role="button"
-            tabIndex={0}
-            aria-label={
-              !started
-                ? "Toque para assistir com áudio"
-                : playing
-                  ? "Pausar vídeo"
-                  : "Continuar vídeo de onde parou"
-            }
-            className="absolute inset-0 z-10 cursor-pointer"
-            onClick={togglePlayback}
-            onKeyDown={handleToggleKey}
-          />
-          {!started && (
-            <button
-              type="button"
-              tabIndex={-1}
-              aria-hidden="true"
-              className="pulse-cta pointer-events-none absolute inset-x-2 top-1/2 z-20 mx-auto w-fit max-w-full -translate-y-1/2 rounded-xl bg-gold px-2.5 py-1.5 text-center text-[11px] font-extrabold leading-tight text-balance text-forest shadow-xl transition-all hover:opacity-90 sm:text-xs"
-            >
-              🔊 TOQUE PARA ASSISTIR COM ÁUDIO
-            </button>
-          )}
-          {/* Balão de pausa: some sozinho quando o vídeo volta a tocar. */}
-          {started && !playing && (
-            <button
-              type="button"
-              tabIndex={-1}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-2 top-1/2 z-20 mx-auto flex w-fit max-w-full -translate-y-1/2 flex-col items-center gap-0.5 rounded-xl bg-gold px-2.5 py-1.5 text-forest shadow-xl sm:px-3 sm:py-2"
-            >
-              <span className="text-[11px] font-extrabold leading-none sm:text-xs">⏸ PAUSADO</span>
-              <span className="text-[9px] font-bold uppercase leading-none tracking-wide text-forest/75">
-                Toque para continuar
-              </span>
-            </button>
-          )}
+        <div className="mx-auto mt-3 w-[calc(clamp(340px,44vh,390px)*9/16+20px)] max-w-full sm:mt-4 sm:w-[calc(clamp(340px,46vh,420px)*9/16+24px)]">
+          <div className="rounded-[2rem] border-[5px] border-ink/[0.88] bg-ink/[0.88] p-1.5 shadow-xl shadow-ink/10 sm:rounded-[2.2rem] sm:border-[6px] sm:p-2">
+            <div className="relative aspect-[9/16] overflow-hidden rounded-[1.55rem] bg-ink sm:rounded-[1.7rem]">
+              <div
+                aria-hidden="true"
+                className="absolute left-1/2 top-0 z-20 h-5 w-24 -translate-x-1/2 rounded-b-2xl bg-ink/[0.88] sm:h-6 sm:w-28"
+              />
+              <video
+                ref={videoRef}
+                src="/vsl.mp4"
+                poster="/vsl-poster.webp"
+                muted
+                playsInline
+                preload="none"
+                onPlay={() => setPlaying(true)}
+                onPause={() => setPlaying(false)}
+                className="h-full w-full object-cover"
+              />
+              {/* Camada invisível cobrindo toda a moldura: é o único controle do
+                  vídeo. 1º toque inicia do começo com som; depois alterna pausa e
+                  continuação de onde parou. */}
+              <div
+                role="button"
+                tabIndex={0}
+                aria-label={
+                  !started
+                    ? "Toque para assistir com áudio"
+                    : playing
+                      ? "Pausar vídeo"
+                      : "Continuar vídeo de onde parou"
+                }
+                className="absolute inset-0 z-10 cursor-pointer"
+                onClick={togglePlayback}
+                onKeyDown={handleToggleKey}
+              />
+              {!started && (
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  className="pulse-cta pointer-events-none absolute inset-x-2 top-1/2 z-20 mx-auto w-fit max-w-full -translate-y-1/2 rounded-xl bg-gold px-2.5 py-1.5 text-center text-[11px] font-extrabold leading-tight text-balance text-forest shadow-xl transition-all hover:opacity-90 sm:text-xs"
+                >
+                  🔊 TOQUE PARA ASSISTIR COM ÁUDIO
+                </button>
+              )}
+              {/* Balão de pausa: some sozinho quando o vídeo volta a tocar. */}
+              {started && !playing && (
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-2 top-1/2 z-20 mx-auto flex w-fit max-w-full -translate-y-1/2 flex-col items-center gap-0.5 rounded-xl bg-gold px-2.5 py-1.5 text-forest shadow-xl sm:px-3 sm:py-2"
+                >
+                  <span className="text-[11px] font-extrabold leading-none sm:text-xs">⏸ PAUSADO</span>
+                  <span className="text-[9px] font-bold uppercase leading-none tracking-wide text-forest/75">
+                    Toque para continuar
+                  </span>
+                </button>
+              )}
+            </div>
+          </div>
         </div>
         <div className="mt-4 w-full max-w-md">
           <CtaButton className="font-hero">QUERO MINHAS DINÂMICAS AGORA</CtaButton>
@@ -391,15 +400,22 @@ function UpgradeDialog({
   upgradeCheckoutUrl: string | null;
 }) {
   const primaryRef = useRef<HTMLAnchorElement>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const upgrade = offer.upgrade;
+  const upgradeItems = [
+    "+300 dinâmicas interativas de capoeira",
+    "Certificado de Capoeira Infantil",
+    "Ficha de Planejamento de Aula",
+    "Ficha de Acompanhamento dos Alunos",
+    "Atualizações mensais",
+  ];
 
   useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     primaryRef.current?.focus();
-    dialogRef.current?.scrollTo(0, 0);
+    contentRef.current?.scrollTo(0, 0);
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
@@ -413,112 +429,110 @@ function UpgradeDialog({
   if (!open || typeof document === "undefined") return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-start justify-center p-2 pt-4 sm:items-center sm:p-4">
+    <div className="fixed inset-0 z-50 flex items-start justify-center p-2 pt-3 sm:items-center sm:p-4">
       <div
         className="absolute inset-0 bg-ink/60 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
       <div
-        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="upgrade-title"
-        className="relative max-h-[92vh] w-[94%] max-w-[24rem] overflow-y-auto rounded-2xl bg-white px-5 pb-4 pt-6 text-center shadow-2xl sm:w-full sm:max-w-md sm:px-7 sm:pb-5 sm:pt-7"
+        className="relative flex max-h-[92dvh] w-[94%] max-w-[24rem] flex-col overflow-hidden rounded-2xl bg-white text-center shadow-2xl sm:w-full sm:max-w-md"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Fechar"
-          className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full text-ink/40 transition hover:bg-muted hover:text-ink"
+          className="absolute right-2 top-2 z-10 grid h-8 w-8 place-items-center rounded-full text-ink/40 transition hover:bg-muted hover:text-ink"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        {/* Cabeçalho */}
-        <div className="flex flex-col items-center">
-          <span className="grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-gold to-[#f5c542] shadow-lg shadow-gold/30 ring-4 ring-gold/20 sm:h-20 sm:w-20">
-            <Gift className="h-8 w-8 text-forest sm:h-10 sm:w-10" aria-hidden="true" />
-          </span>
-          <h2
-            id="upgrade-title"
-            className="mt-3 font-display text-xl font-extrabold leading-tight text-ink sm:text-2xl"
-          >
-            PARABÉNS, VOCÊ GANHOU UM PRESENTE!
-          </h2>
+        <div ref={contentRef} className="min-h-0 flex-1 overflow-y-auto px-5 pb-3 pt-5 sm:px-7 sm:pb-4 sm:pt-6">
+          {/* Cabeçalho */}
+          <div className="flex flex-col items-center">
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-gold to-[#f5c542] shadow-lg shadow-gold/30 ring-4 ring-gold/20 sm:h-14 sm:w-14">
+              <Gift className="h-6 w-6 text-forest sm:h-7 sm:w-7" aria-hidden="true" />
+            </span>
+            <h2
+              id="upgrade-title"
+              className="mt-2 font-display text-[1.2rem] font-extrabold leading-tight text-ink sm:text-2xl"
+            >
+              PARABÉNS, VOCÊ GANHOU UM PRESENTE!
+            </h2>
+          </div>
+
+          {/* Quadro de preço */}
+          <div className="mt-3 rounded-xl border-2 border-gold/60 bg-[#FBF5E6] px-4 py-2.5 sm:px-5 sm:py-3">
+            <p className="text-[13px] font-bold text-ink sm:text-base">Leve o Plano Completo + Bônus</p>
+            <p className="mt-0.5 text-[13px] font-semibold text-ink/45 line-through sm:text-sm">
+              De {upgrade.anchorPrice}
+            </p>
+            <p className="mt-0.5 font-display text-[2rem] font-extrabold leading-none text-cta sm:text-5xl">
+              {upgrade.price}
+            </p>
+            <p className="mt-1 text-xs font-semibold text-cta sm:text-sm">
+              Economize R$ 124,00.
+            </p>
+          </div>
+
+          {/* Lista */}
+          <div className="mt-3 text-left">
+            <p className="text-[13px] font-extrabold uppercase tracking-wide text-ink sm:text-sm">
+              VOCÊ VAI RECEBER:
+            </p>
+            <ul className="mt-1.5 space-y-1">
+              {upgradeItems.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-[13px] leading-snug text-ink sm:text-[14px]">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-cta" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        {/* Quadro de preço */}
-        <div className="mt-4 rounded-xl border-2 border-gold/60 bg-[#FBF5E6] px-4 py-3 sm:px-5 sm:py-4">
-          <p className="text-sm font-bold text-ink sm:text-base">Leve o Plano Completo + Bônus</p>
-          <p className="mt-1 text-sm font-semibold text-ink/45 line-through">
-            De {upgrade.anchorPrice}
-          </p>
-          <p className="mt-0.5 font-display text-4xl font-extrabold leading-none text-cta sm:text-5xl">
-            {upgrade.price}
-          </p>
-          <p className="mt-1.5 text-xs font-semibold text-cta sm:text-sm">
-            Economize R$ 124,00.
-          </p>
+        <div className="shrink-0 border-t border-border/30 bg-white px-5 pb-4 pt-3 sm:px-7 sm:pb-5">
+          {upgradeCheckoutUrl ? (
+            <a
+              ref={primaryRef}
+              href={upgradeCheckoutUrl ?? "#"}
+              className="btn-cta !min-h-[50px] gap-2 text-[15px] sm:!min-h-[54px] sm:text-lg"
+              rel="noopener"
+              suppressHydrationWarning
+            >
+              <ShoppingCart className="h-5 w-5" aria-hidden="true" />
+              {upgrade.ctaLabel}
+            </a>
+          ) : (
+            <span
+              aria-disabled="true"
+              className="btn-cta !min-h-[50px] opacity-60"
+            >
+              {upgrade.ctaLabel}
+            </span>
+          )}
+
+          {basicCheckoutUrl ? (
+            <a
+              href={basicCheckoutUrl}
+              className="mt-2.5 inline-block text-[13px] font-semibold text-muted-foreground underline underline-offset-4 transition hover:text-ink sm:text-sm"
+            >
+              {upgrade.dismissLabel}
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={onClose}
+              className="mt-2.5 inline-block text-[13px] font-semibold text-muted-foreground underline underline-offset-4 transition hover:text-ink sm:text-sm"
+            >
+              {upgrade.dismissLabel}
+            </button>
+          )}
         </div>
-
-        {/* Lista */}
-        <div className="mt-4 text-left">
-          <p className="text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">
-            VOCÊ VAI RECEBER:
-          </p>
-          <ul className="mt-2 space-y-1.5">
-            {upgrade.items.map((item) => (
-              <li key={item} className="flex items-start gap-2 text-sm leading-snug text-ink sm:text-[15px]">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-cta sm:h-5 sm:w-5" aria-hidden="true" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Botão principal */}
-        {upgradeCheckoutUrl ? (
-          <a
-            ref={primaryRef}
-            href={upgradeCheckoutUrl ?? "#"}
-            className="btn-cta mt-5 !min-h-[52px] gap-2 text-base sm:!min-h-[56px] sm:text-lg"
-            rel="noopener"
-            suppressHydrationWarning
-
-          >
-            <ShoppingCart className="h-5 w-5" aria-hidden="true" />
-            {upgrade.ctaLabel}
-          </a>
-        ) : (
-          <span
-            aria-disabled="true"
-            className="btn-cta mt-5 !min-h-[52px] opacity-60"
-          >
-            {upgrade.ctaLabel}
-          </span>
-        )}
-
-        {/* Opção secundária */}
-        {basicCheckoutUrl ? (
-          <a
-            href={basicCheckoutUrl}
-
-            className="mt-3 inline-block text-sm font-semibold text-muted-foreground underline underline-offset-4 transition hover:text-ink"
-          >
-            {upgrade.dismissLabel}
-          </a>
-        ) : (
-          <button
-            type="button"
-            onClick={onClose}
-            className="mt-3 inline-block text-sm font-semibold text-muted-foreground underline underline-offset-4 transition hover:text-ink"
-          >
-            {upgrade.dismissLabel}
-          </button>
-        )}
-
-              </div>
+      </div>
     </div>,
     document.body,
   );
@@ -714,16 +728,36 @@ function Bonuses() {
 function Testimonials() {
   const imgs = offer.testimonialImages;
   const [index, setIndex] = useState(0);
+  const [pausedByUser, setPausedByUser] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [touching, setTouching] = useState(false);
+  const [timerKey, setTimerKey] = useState(0);
   const touchStartX = useRef<number | null>(null);
   const touchDeltaX = useRef(0);
 
-  if (!imgs.length) return null;
   const count = imgs.length;
-  const goTo = (next: number) => setIndex((next + count) % count);
+  const bumpTimer = () => setTimerKey((k) => k + 1);
+  const goTo = (nextIndex: number) => {
+    if (!count) return;
+    setIndex((nextIndex + count) % count);
+    bumpTimer();
+  };
   const prev = () => goTo(index - 1);
   const next = () => goTo(index + 1);
 
+  useEffect(() => {
+    if (!count || pausedByUser || hovering || touching) return;
+    const id = window.setTimeout(() => {
+      setIndex((i) => (i + 1) % count);
+    }, 4000);
+    return () => window.clearTimeout(id);
+  }, [index, pausedByUser, hovering, touching, timerKey, count]);
+
+  if (!imgs.length) return null;
+
   const onTouchStart = (e: ReactTouchEvent<HTMLDivElement>) => {
+    setTouching(true);
+    bumpTimer();
     touchStartX.current = e.touches[0]?.clientX ?? null;
     touchDeltaX.current = 0;
   };
@@ -732,14 +766,18 @@ function Testimonials() {
     touchDeltaX.current = (e.touches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
   };
   const onTouchEnd = () => {
-    if (touchStartX.current == null) return;
-    const delta = touchDeltaX.current;
-    if (Math.abs(delta) > 40) {
-      if (delta < 0) next();
-      else prev();
+    if (touchStartX.current != null) {
+      const delta = touchDeltaX.current;
+      if (Math.abs(delta) > 40) {
+        if (delta < 0) goTo(index + 1);
+        else goTo(index - 1);
+      } else {
+        bumpTimer();
+      }
     }
     touchStartX.current = null;
     touchDeltaX.current = 0;
+    setTouching(false);
   };
 
   return (
@@ -762,15 +800,6 @@ function Testimonials() {
         </div>
 
         <div className="relative mx-auto max-w-[340px] sm:max-w-[380px]">
-          <Quote
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-2 -top-2 h-8 w-8 text-gold/35 sm:-left-6 sm:h-10 sm:w-10"
-          />
-          <Quote
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-2 -right-2 h-8 w-8 rotate-180 text-gold/35 sm:-right-6 sm:h-10 sm:w-10"
-          />
-
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
@@ -783,9 +812,17 @@ function Testimonials() {
 
             <div
               className="min-w-0 flex-1 touch-pan-y"
+              onMouseEnter={() => setHovering(true)}
+              onMouseLeave={() => setHovering(false)}
               onTouchStart={onTouchStart}
               onTouchMove={onTouchMove}
               onTouchEnd={onTouchEnd}
+              onTouchCancel={() => {
+                setTouching(false);
+                touchStartX.current = null;
+                touchDeltaX.current = 0;
+                bumpTimer();
+              }}
             >
               <div className="mx-auto rounded-[2rem] border-[5px] border-ink/[0.88] bg-ink/[0.88] p-1.5 shadow-xl shadow-ink/10 sm:rounded-[2.2rem] sm:border-[6px] sm:p-2">
                 <div className="relative overflow-hidden rounded-[1.55rem] bg-background sm:rounded-[1.7rem]">
@@ -795,12 +832,13 @@ function Testimonials() {
                   />
                   <div className="aspect-[9/19] w-full bg-muted/30">
                     <img
+                      key={imgs[index]?.src ?? index}
                       src={imgs[index]?.src ?? ""}
                       alt={imgs[index]?.alt ?? "Depoimento sobre as dinâmicas de capoeira"}
                       loading="lazy"
                       decoding="async"
                       fetchPriority="low"
-                      className="h-full w-full object-contain"
+                      className="h-full w-full object-contain animate-in fade-in duration-500"
                     />
                   </div>
                 </div>
@@ -817,19 +855,37 @@ function Testimonials() {
             </button>
           </div>
 
-          <div className="mt-4 flex items-center justify-center gap-1.5" aria-label="Indicadores de depoimentos">
-            {imgs.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setIndex(i)}
-                aria-label={`Ver depoimento ${i + 1}`}
-                aria-current={i === index ? "true" : undefined}
-                className={`h-2 rounded-full transition-all ${
-                  i === index ? "w-5 bg-cta" : "w-2 bg-cta/25 hover:bg-cta/45"
-                }`}
-              />
-            ))}
+          <div className="mt-4 flex items-center justify-center gap-3">
+            <div className="flex items-center gap-1.5" aria-label="Indicadores de depoimentos">
+              {imgs.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => goTo(i)}
+                  aria-label={`Ver depoimento ${i + 1}`}
+                  aria-current={i === index ? "true" : undefined}
+                  className={`h-2 rounded-full transition-all ${
+                    i === index ? "w-5 bg-cta" : "w-2 bg-cta/25 hover:bg-cta/45"
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setPausedByUser((p) => !p);
+                bumpTimer();
+              }}
+              aria-label={pausedByUser ? "Reproduzir carrossel" : "Pausar carrossel"}
+              className="grid h-7 w-7 place-items-center rounded-full border border-border/70 bg-background text-muted-foreground transition hover:border-cta/40 hover:text-cta"
+              title={pausedByUser ? "Reproduzir" : "Pausar"}
+            >
+              {pausedByUser ? (
+                <Play className="h-3.5 w-3.5 translate-x-px" aria-hidden="true" />
+              ) : (
+                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
 
