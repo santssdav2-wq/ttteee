@@ -404,7 +404,7 @@ function UpgradeDialog({
   const upgrade = offer.upgrade;
   const upgradeItems = [
     { label: "+300 dinâmicas interativas de capoeira" },
-    { label: "Atualizações mensais" },
+    { label: "Tudo do plano completo" },
     { label: "Certificado de Capoeira Infantil", gift: true },
     { label: "Ficha de Planejamento de Aula", gift: true },
     { label: "Ficha de Acompanhamento dos Alunos", gift: true },
