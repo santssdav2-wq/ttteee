@@ -403,11 +403,11 @@ function UpgradeDialog({
   const contentRef = useRef<HTMLDivElement>(null);
   const upgrade = offer.upgrade;
   const upgradeItems = [
-    "+300 dinâmicas interativas de capoeira",
-    "Certificado de Capoeira Infantil",
-    "Ficha de Planejamento de Aula",
-    "Ficha de Acompanhamento dos Alunos",
-    "Atualizações mensais",
+    { label: "+300 dinâmicas interativas de capoeira" },
+    { label: "Atualizações mensais" },
+    { label: "Certificado de Capoeira Infantil", gift: true },
+    { label: "Ficha de Planejamento de Aula", gift: true },
+    { label: "Ficha de Acompanhamento dos Alunos", gift: true },
   ];
 
   useEffect(() => {
@@ -485,9 +485,13 @@ function UpgradeDialog({
             </p>
             <ul className="mt-1.5 space-y-1">
               {upgradeItems.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-[13px] leading-snug text-ink sm:text-[14px]">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-cta" aria-hidden="true" />
-                  <span>{item}</span>
+                <li key={item.label} className="flex items-start gap-2 text-[13px] leading-snug text-ink sm:text-[14px]">
+                  {item.gift ? (
+                    <Gift className="mt-0.5 h-4 w-4 shrink-0 text-[#c8951a]" aria-hidden="true" />
+                  ) : (
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-cta" aria-hidden="true" />
+                  )}
+                  <span>{item.label}</span>
                 </li>
               ))}
             </ul>
