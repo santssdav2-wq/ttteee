@@ -13,7 +13,6 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { fbqHistoryGuardScript } from "../lib/fbq-history-guard";
-import { metaPixelScript } from "../lib/meta-pixel";
 import { revealReadyScript } from "../lib/reveal-ready";
 import { utmifyScript } from "../lib/utmify";
 import { utmifyStaleLeadScript } from "../lib/utmify-stale-lead";
@@ -104,17 +103,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
-    // Rastreamento global: a UTMify carrega o Pixel da Meta e a API de
-    // Conversões. O guard roda antes e apenas desliga o PageView automático
-    // em mudanças de histórico (âncoras / voltar / avançar). O guard do lead
-    // roda logo depois do snippet e descarta leads salvos por outro pixel.
-    // O script de UTMs (utms/latest.js) captura os parâmetros da URL e os
-    // preserva nos links de checkout (Cakto) — sem ele as vendas chegam
-    // como "não rastreadas".
+    // Rastreamento global: a UTMify é a única responsável pelo Pixel da Meta
+    // e pela API de Conversões. O guard roda antes e apenas desliga o
+    // PageView automático em mudanças de histórico (âncoras / voltar /
+    // avançar). O guard do lead roda logo depois do snippet e descarta leads
+    // salvos por outro pixel. O script de UTMs (utms/latest.js) captura os
+    // parâmetros da URL e os preserva nos links de checkout (Cakto) — sem ele
+    // as vendas chegam como "não rastreadas".
     scripts: [
       { children: revealReadyScript },
       { children: fbqHistoryGuardScript },
-      { children: metaPixelScript },
       { children: utmifyScript },
       { children: utmifyStaleLeadScript },
       {
