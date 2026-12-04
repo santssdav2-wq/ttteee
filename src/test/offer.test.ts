@@ -49,7 +49,7 @@ describe("preserved offer and approved additions", () => {
     expect(offer.upgrade.anchorPrice).toBe("R$ 141,90");
     expect(offer.upgrade.priceNote).toBe("Só R$ 7,90 a mais");
     expect(offer.upgrade.items).toHaveLength(7);
-    expect(offer.upgrade.checkoutUrl).toBe("https://pay.cakto.com.br/dc5aynu");
+    expect(offer.upgrade.checkoutUrl).toBe("https://pay.cakto.com.br/dc5aynu_1412081");
   });
 
   it("anchors the complete plan on the sum of the bonus reference prices", () => {

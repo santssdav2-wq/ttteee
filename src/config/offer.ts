@@ -160,7 +160,7 @@ export const offer = {
     ],
     ctaLabel: "QUERO APROVEITAR POR R$ 17,90!",
     dismissLabel: "Continuar com o plano básico por R$ 10,00",
-    checkoutUrl: "https://pay.cakto.com.br/dc5aynu",
+    checkoutUrl: "https://pay.cakto.com.br/dc5aynu_1412081",
   } satisfies UpgradeOffer,
 
   /** Bônus reais (definidos acima para que a soma alimente a ancoragem de preço). */
