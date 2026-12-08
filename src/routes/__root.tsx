@@ -107,20 +107,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // e pela API de Conversões. O guard roda antes e apenas desliga o
     // PageView automático em mudanças de histórico (âncoras / voltar /
     // avançar). O guard do lead roda logo depois do snippet e descarta leads
-    // salvos por outro pixel. O script de UTMs (utms/latest.js) captura os
-    // parâmetros da URL e os preserva nos links de checkout (Cakto) — sem ele
-    // as vendas chegam como "não rastreadas".
+    // salvos por outro pixel. O tracker da Cakto captura os parâmetros da URL
+    // e os preserva nos links de checkout (Cakto) — sem ele as vendas chegam
+    // como "não rastreadas".
     scripts: [
       { children: revealReadyScript },
       { children: fbqHistoryGuardScript },
       { children: utmifyScript },
       { children: utmifyStaleLeadScript },
-      {
-        src: "https://cdn.utmify.com.br/scripts/utms/latest.js",
-        async: true,
-        defer: true,
-        "data-utmify-prevent-subids": "",
-      },
     ],
   }),
   shellComponent: RootShell,
@@ -140,6 +134,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <body>
         {children}
         <Scripts />
+        <script src="https://api.cakto.com.br/api/product/checkout/tracker.js" async />
       </body>
     </html>
   );
