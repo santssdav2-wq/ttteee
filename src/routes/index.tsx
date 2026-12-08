@@ -282,6 +282,9 @@ function Demo() {
             </Carousel>
           </div>
         </div>
+        <div className="mt-6 flex justify-center">
+          <CtaButton className="font-hero">QUERO MINHAS DINÂMICAS AGORA</CtaButton>
+        </div>
       </div>
     </section>
   );
@@ -291,22 +294,18 @@ const reasons = [
   {
     icon: Users,
     title: "Alunos Mais Participativos",
-    text: "Estimule o interesse, a interação e a participação dos alunos durante as aulas.",
   },
   {
     icon: Lightbulb,
     title: "Aulas Sempre Diferentes",
-    text: "Saia da rotina de atividades repetitivas e surpreenda seus alunos a cada aula.",
   },
   {
     icon: Clock,
     title: "Menos Tempo Planejando",
-    text: "Tenha mais de 300 atividades prontas para aplicar, sem precisar criar tudo do zero.",
   },
   {
     icon: BookOpen,
     title: "Aprendizado Divertido",
-    text: "Ensine os fundamentos da capoeira de forma lúdica, prática e envolvente.",
   },
 ];
 
@@ -318,21 +317,20 @@ function Reasons() {
           Por Que Escolher as <span className="text-green-600 font-bold">Dinâmicas</span> de
           Capoeira?
         </SectionTitle>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {reasons.map(({ icon: Icon, title, text }, i) => (
+        <ul className="mx-auto grid max-w-2xl gap-2">
+          {reasons.map(({ icon: Icon, title }, i) => (
             <li
               key={title}
               data-reveal
               style={{ transitionDelay: `${i * 60}ms` }}
-              className="rounded-2xl border border-border/60 bg-card p-4 shadow-sm"
+              className="flex items-center gap-3 rounded-xl border border-border/60 bg-card px-4 py-3 shadow-sm"
             >
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-forest/5 text-cta ring-1 ring-cta/15">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-forest/5 text-cta ring-1 ring-cta/15">
                 <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
               </span>
-              <h3 className="mt-2.5 font-display text-[15px] font-extrabold leading-snug text-ink">
+              <h3 className="font-display text-[15px] font-extrabold leading-snug text-ink">
                 {title}
               </h3>
-              <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{text}</p>
             </li>
           ))}
         </ul>
@@ -724,6 +722,9 @@ function Bonuses() {
             </li>
           ))}
         </ul>
+        <div className="mt-7 flex justify-center">
+          <CtaButton className="font-hero max-w-md">QUERO MINHAS DINÂMICAS AGORA</CtaButton>
+        </div>
       </div>
     </section>
   );
