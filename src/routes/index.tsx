@@ -86,7 +86,7 @@ function Index() {
 function TopBar() {
   return (
     <div className="bg-forest px-4 py-1.5 text-center text-[10px] font-bold uppercase tracking-[0.14em] text-gold sm:text-[11px]">
-      ELEVE O NÍVEL DAS SUAS AULAS DE CAPOEIRA
+      DIFÍCIL MANTER A ATENÇÃO DOS PEQUENOS?
     </div>
   );
 }
